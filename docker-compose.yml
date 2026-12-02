@@ -1,3 +1,5 @@
+# Mahalliy:  docker compose up --build         (image'ni o'zi build qiladi, nomi: myportfolia-*:local)
+# Serverda:  CD IMAGE_PREFIX va IMAGE_TAG beradi, `docker compose pull` + `up --no-build` (GHCR dan)
 services:
   # gateway:
   #   build:
@@ -24,12 +26,13 @@ services:
   #     start_period: 5s
 
   frontend:
+    image: ${IMAGE_PREFIX:-myportfolia}-frontend:${IMAGE_TAG:-local}
     build:
       context: ./frontend
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
-    - "127.0.0.1:3078:3078"
+      - "127.0.0.1:3078:3078"
     depends_on:
       api:
         condition: service_healthy
@@ -43,6 +46,7 @@ services:
       start_period: 10s
 
   api:
+    image: ${IMAGE_PREFIX:-myportfolia}-api:${IMAGE_TAG:-local}
     build:
       context: ./api
       dockerfile: Dockerfile
@@ -70,6 +74,7 @@ services:
       start_period: 30s
 
   notifier:
+    image: ${IMAGE_PREFIX:-myportfolia}-notifier:${IMAGE_TAG:-local}
     build:
       context: ./notifier
       dockerfile: Dockerfile
